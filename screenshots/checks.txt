@@ -1,0 +1,18 @@
+首页含文章标题: true
+首页含分类按钮: true
+SEO title: 我的博客 | Next.js 全栈博客
+SEO description: 记录前端学习、技术思考与校园生活的 Next.js 全栈博客。
+SEO og:title: 我的博客
+分类按钮点击成功: true
+技术分类生效: true
+关于页可访问: true
+详情页含标题: true
+详情页含点赞按钮: true
+点赞前: 点赞
+点赞后: 已点赞
+点赞状态切换: true
+表单空提交错误提示: true
+404 文案: 跳到正文 博 我的博客 NEXT.JS NOTES 首页 关于 写文章 ↗  404 / NOT FOUND  这一页暂时不存在  链接可能已经改变，或者文章已
+移动端宽度: {"inner":375,"client":375,"scroll":375}
+无横向滚动: true
+加载骨架截图: done
