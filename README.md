@@ -93,6 +93,12 @@ lib/
 
 ## 部署
 
+**正式部署地址（线上可访问）：**
+
+> https://exp3-324520-11-1501609385.sh.run.tcloudbase.com
+
+部署在腾讯云 CloudBase 云托管，服务名 `exp3`，环境 ID `lab1-ssr-d5gwfvek882b25667`，区域 `ap-shanghai`。2026-12-21 全量部署完成，流量 100%，首页 / 关于 / 详情 / 发布 / API 均验证可访问。这是本次实验要提交的部署链接。
+
 本项目启用了 Server Actions、Cache Components 和 Partial Prerendering，不能用纯静态导出承载完整功能，必须部署到支持 Node.js 运行时的全栈环境。仓库已附带 `Dockerfile`，构建产物由它自动完成。
 
 ### 部署到腾讯云 CloudBase 云托管（从 GitHub 仓库）
