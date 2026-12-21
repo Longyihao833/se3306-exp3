@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  // 部署时设置 NEXT_PUBLIC_SITE_URL 为正式域名；本地默认 localhost
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
     default: "我的博客 | Next.js 全栈博客",
     template: "%s | 我的博客",

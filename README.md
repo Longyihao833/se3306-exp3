@@ -93,7 +93,23 @@ lib/
 
 ## 部署
 
-本项目启用了 Server Actions、Cache Components 和 Partial Prerendering，不能用纯静态导出承载完整功能。应部署到支持 Node.js 运行时的全栈服务器：
+本项目启用了 Server Actions、Cache Components 和 Partial Prerendering，不能用纯静态导出承载完整功能，必须部署到支持 Node.js 运行时的全栈环境。仓库已附带 `Dockerfile`，构建产物由它自动完成。
+
+### 部署到腾讯云 CloudBase 云托管（从 GitHub 仓库）
+
+环境 ID：`lab1-ssr-d5gwfvek882b25667`
+
+1. 打开云开发控制台 → 云托管 → 新建服务，选择「通过 Git 仓库部署」。
+2. 授权 GitHub 后选择仓库 `Longyihao833/se3306-exp3`。**注意：该仓库是 public（公开），请选择「公开仓库」而不是「私有仓库」**，否则会拉取失败。
+3. 分支选 `main`，构建方式选「Dockerfile」（仓库根目录已有），平台会自动执行 `pnpm install` 和 `pnpm build`。
+4. 端口填 `3000`（与 `Dockerfile` 的 `EXPOSE 3000`、`PORT=3000` 一致）。
+5. **环境变量**：新增 `NEXT_PUBLIC_SITE_URL`，值填部署成功后分配给你的默认域名（形如 `https://xxx.ap-shanghai.app.tcloudbase.com`）；用于生成正确的 metadata / OG 链接。不加也能跑，只是分享链接的 OG 地址会指向 localhost。
+6. 开启「公网访问」，点击创建，等待构建完成（约几分钟）。
+7. 部署成功后，在「云托管 → 服务 → 你的服务名」页面拿到默认域名，这就是要提交的部署链接。
+
+> 为什么不能用 EdgeOne Pages / 静态托管：本项目用了 Next 16 的 Cache Components 与 PPR，静态托管没有 Node 进程，Server Actions 和真 ISR 都跑不起来，构建或功能会失败。
+
+### 本地验证生产构建
 
 ```bash
 pnpm install --frozen-lockfile
@@ -101,7 +117,7 @@ pnpm build
 pnpm start
 ```
 
-部署前将 `app/layout.tsx` 的 `metadataBase` 改为正式站点 URL。当前仓库未配置云服务器，也未生成线上部署链接。
+打开 http://localhost:3000 确认功能正常后再部署。
 
 ## 交付说明
 
